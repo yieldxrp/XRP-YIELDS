@@ -22,7 +22,7 @@ const contactItems = [
   { icon: FaWhatsapp, label: "WhatsApp", value: "+1 (225) 266-8185", href: "https://wa.me/12252668185" },
   { icon: Mail, label: "Business Name", value: " XRP Yield Platform" },
   { icon: MapPin, label: "Business Address", value: "600 Battery Street, San Francisco, CA 94111, United States of America" },
-  { icon: Globe, label: "Website", value: "xrpyields.vercel.app", href: "https://xrpyields.vercel.app" },
+  { icon: Globe, label: "Website", value: "xrpyield.finance", href: "https://xrpyield.finance" },
   { icon: Clock, label: "Support Hours", value: "24/7" },
 ];
 

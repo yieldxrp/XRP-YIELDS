@@ -480,7 +480,7 @@ export const sendCheapPlanActivationEmail = async (userEmail: string, investment
 };
 
 export const sendBroadcastEmail = async (recipientEmails: string[], subject: string, body: string) => {
-  const logoUrl = `${process.env.NEXT_PUBLIC_APP_URL || 'https://xrpyield.vercel.app'}/logo.png`;
+  const logoUrl = `${process.env.NEXT_PUBLIC_APP_URL || 'https://xrpyield.finance'}/logo.png`;
   const safeSubject = escapeHtml(subject);
 
   const htmlContent = `
@@ -590,7 +590,7 @@ export const sendContactReplyEmail = async (
   to: string,
   data: { firstName: string; subject: string; body: string }
 ) => {
-  const logoUrl = `${process.env.NEXT_PUBLIC_APP_URL || 'https://xrpyield.vercel.app'}/logo.png`;
+  const logoUrl = `${process.env.NEXT_PUBLIC_APP_URL || 'https://xrpyield.finance'}/logo.png`;
   const safeSubject = escapeHtml(data.subject);
   const safeFirstName = escapeHtml(data.firstName);
   const safeBody = escapeHtml(data.body);
