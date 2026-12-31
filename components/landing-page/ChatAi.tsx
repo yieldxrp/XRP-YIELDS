@@ -63,7 +63,7 @@ export default function ChatAi() {
               var s1 = document.createElement("script"),
                   s0 = document.getElementsByTagName("script")[0];
               s1.async = true;
-              s1.src = 'https://embed.tawk.to/6b323effc92a9543c8894d73/1kau4c6l9';
+              s1.src = 'https://embed.tawk.to/6b35cd6a0883ba4395647959/1kb52kqvq';
               s1.charset = 'UTF-8';
               s1.setAttribute('crossorigin','*');
               s0.parentNode.insertBefore(s1,s0);
