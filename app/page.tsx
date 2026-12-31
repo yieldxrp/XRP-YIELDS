@@ -662,7 +662,7 @@ export default function HomePage() {
 
   <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
     <a
-      href="mailto:support@xrpyield.com"
+      href="mailto:yieldxrp@gmail.com"
       className="flex flex-col items-center justify-center rounded-2xl border border-neutral-200 bg-neutral-50/70 px-6 py-9 text-center transition hover:border-emerald-600/50 dark:border-white/[0.08] dark:bg-[#101314] dark:hover:border-[#22c55e]/40"
     >
       <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-neutral-200 bg-white text-emerald-600 dark:border-white/[0.1] dark:bg-white/[0.04] dark:text-[#22c55e]">
@@ -672,12 +672,12 @@ export default function HomePage() {
         Email
       </h3>
       <p className="mt-1.5 text-[14px] text-neutral-600 dark:text-[#9ca3af]">
-        support@xrpyield.com
+        yieldxrp@gmail.com
       </p>
     </a>
 
     <a
-      href="https://wa.me/14133147300"
+      href="https://wa.me/12252668185"
       target="_blank"
       rel="noopener noreferrer"
       className="flex flex-col items-center justify-center rounded-2xl border border-neutral-200 bg-neutral-50/70 px-6 py-9 text-center transition hover:border-emerald-600/50 dark:border-white/[0.08] dark:bg-[#101314] dark:hover:border-[#22c55e]/40"
@@ -689,12 +689,12 @@ export default function HomePage() {
         WhatsApp
       </h3>
       <p className="mt-1.5 text-[14px] text-neutral-600 dark:text-[#9ca3af]">
-        +1 (413) 314-7300
+        +1 (225) 266-8185
       </p>
     </a>
 
     <a
-      href="https://t.me/xrpyield_support"
+      href="https://t.me/XrpSupport3"
       target="_blank"
       rel="noopener noreferrer"
       className="flex flex-col items-center justify-center rounded-2xl border border-neutral-200 bg-neutral-50/70 px-6 py-9 text-center transition hover:border-emerald-600/50 dark:border-white/[0.08] dark:bg-[#101314] dark:hover:border-[#22c55e]/40"
@@ -706,7 +706,7 @@ export default function HomePage() {
         Telegram
       </h3>
       <p className="mt-1.5 text-[14px] text-neutral-600 dark:text-[#9ca3af]">
-        @xrpyield_support
+        @XrpSupport3
       </p>
     </a>
   </div>

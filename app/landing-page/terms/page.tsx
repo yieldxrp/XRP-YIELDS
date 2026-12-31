@@ -101,7 +101,7 @@ const sections = [
   {
     title: "12. Contact",
     body: [
-      "Questions about these Terms can be sent to support@xrpyield.com or via the Contact page.",
+      "Questions about these Terms can be sent to yieldxrp@gmail.com or via the Contact page.",
     ],
   },
 ];

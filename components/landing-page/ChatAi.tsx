@@ -7,7 +7,7 @@ import { FaWhatsapp } from "react-icons/fa6";
 
 const PRIVATE_PREFIXES = ["/admin-dashboard", "/auth-page"];
 const HELP_PATH = "/user-dashboard/help";
-const WHATSAPP_URL = "https://wa.me/14133147300";
+const WHATSAPP_URL = "https://wa.me/12252668185";
 
 const isPrivatePath = (pathname: string | null) => {
   if (!pathname) return false;

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { IBM_Plex_Mono, Instrument_Serif, Inter } from "next/font/google";
 import { Mail, MapPin, Globe, Clock, ShieldAlert, LifeBuoy } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa6";
 
 const inter = Inter({ subsets: ["latin"], weight: ["400", "500", "600", "700"] });
 const plexMono = IBM_Plex_Mono({
@@ -17,10 +18,11 @@ const instrumentSerif = Instrument_Serif({
 });
 
 const contactItems = [
-  { icon: Mail, label: "Official Email", value: "support@xrpyield.com" },
+  { icon: Mail, label: "Official Email", value: "yieldxrp@gmail.com", href: "mailto:yieldxrp@gmail.com" },
+  { icon: FaWhatsapp, label: "WhatsApp", value: "+1 (225) 266-8185", href: "https://wa.me/12252668185" },
   { icon: Mail, label: "Business Name", value: " XRP Yield Platform" },
   { icon: MapPin, label: "Business Address", value: "600 Battery Street, San Francisco, CA 94111, United States of America" },
-  { icon: Globe, label: "Website", value: "xrpyield.vercel.app" },
+  { icon: Globe, label: "Website", value: "xrpyields.vercel.app", href: "https://xrpyields.vercel.app" },
   { icon: Clock, label: "Support Hours", value: "24/7" },
 ];
 
@@ -71,24 +73,40 @@ export default function ContactPage() {
           </h2>
 
           <div className="mt-5 space-y-3">
-            {contactItems.map(({ icon: Icon, label, value }) => (
-              <div
-                key={label}
-                className="flex items-start gap-4 rounded-xl border border-neutral-200 bg-neutral-50/70 px-5 py-4 dark:border-white/[0.08] dark:bg-[#101314]"
-              >
-                <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-neutral-200 bg-white text-emerald-600 dark:border-white/[0.1] dark:bg-white/[0.04] dark:text-[#22c55e]">
-                  <Icon className="h-4 w-4" />
+            {contactItems.map(({ icon: Icon, label, value, href }) => {
+              const content = (
+                <>
+                  <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-neutral-200 bg-white text-emerald-600 dark:border-white/[0.1] dark:bg-white/[0.04] dark:text-[#22c55e]">
+                    <Icon className="h-4 w-4" />
+                  </div>
+                  <div>
+                    <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-neutral-500 dark:text-[#8b929a]">
+                      {label}
+                    </p>
+                    <p className="mt-1 text-[14px] font-medium text-neutral-900 dark:text-white">
+                      {value}
+                    </p>
+                  </div>
+                </>
+              );
+              const rowClass =
+                "flex items-start gap-4 rounded-xl border border-neutral-200 bg-neutral-50/70 px-5 py-4 dark:border-white/[0.08] dark:bg-[#101314]";
+              return href ? (
+                <a
+                  key={label}
+                  href={href}
+                  target={href.startsWith("http") ? "_blank" : undefined}
+                  rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
+                  className={`${rowClass} transition hover:border-emerald-600/50 dark:hover:border-[#22c55e]/40`}
+                >
+                  {content}
+                </a>
+              ) : (
+                <div key={label} className={rowClass}>
+                  {content}
                 </div>
-                <div>
-                  <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-neutral-500 dark:text-[#8b929a]">
-                    {label}
-                  </p>
-                  <p className="mt-1 text-[14px] font-medium text-neutral-900 dark:text-white">
-                    {value}
-                  </p>
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </section>
 

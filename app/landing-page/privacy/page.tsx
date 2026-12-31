@@ -326,7 +326,7 @@ export default function PrivacyPage() {
           <p className="mt-3 text-[13.5px] leading-[1.7] text-neutral-600 dark:text-[#9ca3af]">
             We may update this policy from time to time; material changes will
             be posted on this page with an updated date. Questions or requests
-            can be sent to support@xrpyield.com or via the Contact page.
+            can be sent to yieldxrp@gmail.com or via the Contact page.
           </p>
         </section>
 

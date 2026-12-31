@@ -288,7 +288,7 @@ export default function WalletSettingPage() {
               </div>
               <p className="text-sm font-semibold text-foreground">No deposit addresses yet</p>
               <p className="mt-1 text-xs">Add an address to start accepting deposits.</p>
-              <button onClick={openAdd} className={`${PRIMARY_BTN} mt-5 px-5 py-2.5 text-xs`}>
+              <button onClick={openAdd} className={`${PRIMARY_BTN} mx-auto mt-5 px-5 py-2.5 text-xs`}>
                 <Plus className="w-4 h-4" /> Add Address
               </button>
             </div>
