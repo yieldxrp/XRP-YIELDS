@@ -76,7 +76,7 @@ const plans: Plan[] = [
   {
     id: 5,
     name: "14-Day Plan",
-    min: 100,
+    min: 0,
     max: 1_000_000,
     roi: 2.5,
     duration: 14,
@@ -95,7 +95,7 @@ const plans: Plan[] = [
   {
     id: 1,
     name: "30-Day Plan",
-    min: 100,
+    min: 0,
     max: 1_000_000,
     roi: 5,
     duration: 30,
@@ -114,8 +114,8 @@ const plans: Plan[] = [
   {
     id: 2,
     name: "90-Day Plan",
-    min: 1_000,
-    max: 5_000_000,
+    min: 0,
+    max: 1_000_000,
     roi: 8,
     duration: 90,
     icon: <TrendingUp className="w-5 h-5" />,
@@ -133,8 +133,8 @@ const plans: Plan[] = [
   {
     id: 3,
     name: "180-Day Plan",
-    min: 10_000,
-    max: 50_000_000,
+    min: 0,
+    max: 1_000_000,
     roi: 12,
     duration: 180,
     icon: <ShieldCheck className="w-5 h-5" />,
@@ -152,8 +152,8 @@ const plans: Plan[] = [
   {
     id: 4,
     name: "365-Day Plan",
-    min: 100_000,
-    max: 100_000_000,
+    min: 0,
+    max: 1_000_000,
     roi: 20,
     duration: 365,
     icon: <Bot className="w-5 h-5" />,
@@ -210,7 +210,7 @@ function InvestmentCalculator({
         <div>
           <h2 className={CARD_TITLE}>XRP Yield Calculator</h2>
           <p className="text-xs text-muted-foreground">
-            Estimate your potential rewards · fixed-term APY (2.5%–20%) · minimum 100 XRP to 100,000,000 XRP
+            Estimate your potential rewards · fixed-term APY (2.5%–20%) · no minimum · up to 1,000,000 XRP
           </p>
         </div>
       </div>
@@ -231,8 +231,8 @@ function InvestmentCalculator({
             <input
               id="investment-amount"
               type="number"
-              min={100}
-              max={100_000_000}
+              min={0}
+              max={1_000_000}
               step={100}
               value={amount}
               onChange={(e) => setAmount(Math.max(0, Number(e.target.value) || 0))}
@@ -240,8 +240,8 @@ function InvestmentCalculator({
               className="h-10 w-full rounded-xl border border-border bg-muted/40 px-3 text-sm font-semibold tabular-nums text-foreground outline-none focus:border-emerald-500/50 dark:border-white/10 dark:bg-[#0b0d0c]"
             />
             <div className="mt-1 flex justify-between">
-              <span className="text-[11px] text-muted-foreground">Min 100 XRP</span>
-              <span className="text-[11px] text-muted-foreground">Max 100,000,000 XRP</span>
+              <span className="text-[11px] text-muted-foreground">No minimum</span>
+              <span className="text-[11px] text-muted-foreground">Max 1,000,000 XRP</span>
             </div>
           </div>
 
@@ -334,8 +334,9 @@ function InvestmentCalculator({
 
 // ─── Plan Card ────────────────────────────────────────────────────────────────
 function PlanCard({ plan, onInvestClick }: { plan: Plan; onInvestClick: (plan: Plan) => void }) {
-  const totalProfit = plan.min * (plan.roi / 100) * (plan.duration / 365);
-  const totalReturn = plan.min + totalProfit;
+  const exampleAmount = plan.min > 0 ? plan.min : 1_000;
+  const totalProfit = exampleAmount * (plan.roi / 100) * (plan.duration / 365);
+  const totalReturn = exampleAmount + totalProfit;
   const featured = !!plan.badge;
 
   return (
@@ -358,7 +359,7 @@ function PlanCard({ plan, onInvestClick }: { plan: Plan; onInvestClick: (plan: P
                 {plan.name}
               </h3>
               <p className="mt-0.5 text-xs text-muted-foreground">
-                Min {plan.min.toLocaleString()} XRP
+                {plan.min > 0 ? `Min ${plan.min.toLocaleString()} XRP` : "No minimum"}
                 {plan.max ? ` · Max ${plan.max.toLocaleString()} XRP` : ""}
               </p>
             </div>
@@ -416,7 +417,7 @@ function PlanCard({ plan, onInvestClick }: { plan: Plan; onInvestClick: (plan: P
 
         {/* Example */}
         <p className="mt-3 rounded-xl border border-emerald-500/15 bg-emerald-500/[0.06] px-3 py-2 text-center text-[11px] leading-relaxed text-muted-foreground">
-          {plan.min.toLocaleString()} XRP →{" "}
+          {exampleAmount.toLocaleString()} XRP →{" "}
           <span className={`font-bold ${ACCENT}`}>+{totalProfit.toFixed(2)} XRP</span> rewards in{" "}
           {plan.duration} days
         </p>
@@ -443,7 +444,7 @@ function PlanCard({ plan, onInvestClick }: { plan: Plan; onInvestClick: (plan: P
         </button>
 
         <p className="mt-2.5 text-center text-[11px] text-muted-foreground">
-          Minimum investment: {plan.min.toLocaleString()} XRP
+          {plan.min > 0 ? `Minimum investment: ${plan.min.toLocaleString()} XRP` : "No minimum investment"}
         </p>
       </div>
     </div>
@@ -521,7 +522,7 @@ export default function InvestPage() {
             <div className="mt-1 flex items-center gap-4">
               <p className="flex items-center gap-2 text-sm text-muted-foreground">
                 <ShieldCheck className={`h-4 w-4 shrink-0 ${ACCENT}`} />
-                Choose from our fixed-term XRP yield plans · Minimum 100 XRP to 100,000,000 XRP
+                Choose from our fixed-term XRP yield plans · No minimum · Up to 1,000,000 XRP
               </p>
               <div className="hidden h-[1px] flex-1 bg-border dark:bg-white/[0.07] md:block" />
             </div>

@@ -14,7 +14,7 @@ const investmentPlans = [
   {
     id: 5,
     name: "14-Day Plan",
-    min: 100,
+    min: 0,
     max: 1_000_000,
     roiPerDay: 2.5,
     roiType: 'apy' as const,
@@ -29,7 +29,7 @@ const investmentPlans = [
   {
     id: 1,
     name: "30-Day Plan",
-    min: 100,
+    min: 0,
     max: 1_000_000,
     roiPerDay: 5,
     roiType: 'apy' as const,
@@ -44,8 +44,8 @@ const investmentPlans = [
   {
     id: 2,
     name: "90-Day Plan",
-    min: 1_000,
-    max: 5_000_000,
+    min: 0,
+    max: 1_000_000,
     roiPerDay: 8,
     roiType: 'apy' as const,
     duration: 90,
@@ -59,8 +59,8 @@ const investmentPlans = [
   {
     id: 3,
     name: "180-Day Plan",
-    min: 10_000,
-    max: 50_000_000,
+    min: 0,
+    max: 1_000_000,
     roiPerDay: 12,
     roiType: 'apy' as const,
     duration: 180,
@@ -74,8 +74,8 @@ const investmentPlans = [
   {
     id: 4,
     name: "365-Day Plan",
-    min: 100_000,
-    max: 100_000_000,
+    min: 0,
+    max: 1_000_000,
     roiPerDay: 20,
     roiType: 'apy' as const,
     duration: 365,

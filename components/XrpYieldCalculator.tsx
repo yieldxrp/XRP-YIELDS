@@ -30,7 +30,7 @@ const PRODUCT = {
   signupHref: "/auth-page/register", // change to your sign-up route
 };
 
-const MIN = 100;
+const MIN = 0;
 const MAX = 1_000_000;
 const TIMEFRAMES = [14, 30, 90, 180, 365];
 // APY per plan term — matches the yield plans (14d→2.5% ... 365d→20%)
@@ -127,7 +127,7 @@ export default function XrpYieldBoard(_props: { limit?: number }) {
   />
 </div>
         <div className="mt-2 flex justify-between text-[13px] text-neutral-500 dark:text-[#8b929a]">
-          <span>$100</span>
+          <span>$0</span>
           <span>$500,000</span>
           <span>$1,000,000</span>
         </div>

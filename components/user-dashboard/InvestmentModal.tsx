@@ -188,7 +188,7 @@ export default function InvestmentModal({
               />
             </div>
             <div className="flex justify-between mt-2 text-[9px] text-muted-foreground">
-              <span>Min: {plan.min.toLocaleString()} XRP</span>
+              <span>{plan.min > 0 ? `Min: ${plan.min.toLocaleString()} XRP` : "No minimum"}</span>
               <span>Max: {(plan.max ?? userBalance).toLocaleString()} XRP</span>
             </div>
           </div>

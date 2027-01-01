@@ -20,7 +20,7 @@ const plans = [
   {
     id: 5,
     name: "14-Day Plan",
-    min: 100,
+    min: 0,
     max: 1_000_000,
     roi: 2.5,
     duration: 14,
@@ -36,7 +36,7 @@ const plans = [
   {
     id: 1,
     name: "30-Day Plan",
-    min: 100,
+    min: 0,
     max: 1_000_000,
     roi: 5,
     duration: 30,
@@ -52,8 +52,8 @@ const plans = [
   {
     id: 2,
     name: "90-Day Plan",
-    min: 1_000,
-    max: 5_000_000,
+    min: 0,
+    max: 1_000_000,
     roi: 8,
     duration: 90,
     icon: TrendingUp,
@@ -68,8 +68,8 @@ const plans = [
   {
     id: 3,
     name: "180-Day Plan",
-    min: 10_000,
-    max: 50_000_000,
+    min: 0,
+    max: 1_000_000,
     roi: 12,
     duration: 180,
     icon: ShieldCheck,
@@ -84,8 +84,8 @@ const plans = [
   {
     id: 4,
     name: "365-Day Plan",
-    min: 100_000,
-    max: 100_000_000,
+    min: 0,
+    max: 1_000_000,
     roi: 20,
     duration: 365,
     icon: Bot,
@@ -121,8 +121,8 @@ export default function YieldPlansPage() {
           </h1>
 
           <p className="mt-2.5 text-[14px] leading-[1.6] text-neutral-600 dark:text-[#9ca3af]">
-            Fixed-term XRP plans with rewards distributed daily. Minimum 100
-            XRP to 100,000,000 XRP.
+            Fixed-term XRP plans with rewards distributed daily. No minimum
+            investment · Up to 1,000,000 XRP.
           </p>
         </header>
 
@@ -130,8 +130,9 @@ export default function YieldPlansPage() {
         <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {plans.map((plan) => {
             const Icon = plan.icon;
+            const exampleAmount = plan.min > 0 ? plan.min : 1_000;
             const estProfit =
-              plan.min * (plan.roi / 100) * (plan.duration / 365);
+              exampleAmount * (plan.roi / 100) * (plan.duration / 365);
             const featured = !!plan.badge;
 
             return (
@@ -154,7 +155,7 @@ export default function YieldPlansPage() {
                         {plan.name}
                       </h2>
                       <p className="mt-0.5 text-[12px] text-neutral-500 dark:text-[#8b929a]">
-                        Min {plan.min.toLocaleString()} XRP
+                        {plan.min > 0 ? `Min ${plan.min.toLocaleString()} XRP` : "No minimum"}
                         {plan.max ? ` · Max ${plan.max.toLocaleString()} XRP` : ""}
                       </p>
                     </div>
@@ -189,7 +190,7 @@ export default function YieldPlansPage() {
 
                 {/* Example */}
                 <p className="mt-4 rounded-xl border border-emerald-600/15 bg-emerald-600/[0.06] px-3 py-2 text-center text-[12px] leading-relaxed text-neutral-600 dark:border-[#22c55e]/15 dark:bg-[#22c55e]/[0.06] dark:text-[#9ca3af]">
-                  {plan.min.toLocaleString()} XRP →{" "}
+                  {exampleAmount.toLocaleString()} XRP →{" "}
                   <span className="font-semibold text-emerald-700 dark:text-[#22c55e]">
                     +{estProfit.toFixed(2)} XRP
                   </span>{" "}
