@@ -28,7 +28,7 @@ const sections = [
     title: "2. The Service",
     body: [
       "XRP Yield Platform is a digital-asset platform that allows eligible users to deposit XRP and participate in fixed-term yield plans. Rewards are calculated based on the annual percentage yield (APY) of the plan you select and are distributed daily.",
-      "Current plans include fixed terms of 30, 90, 180 and 365 days with advertised APY rates. Plan terms, minimums, maximums and rates are displayed before you invest and may be updated from time to time.",
+      "Current plans include fixed terms of 14, 30, 90, 180 and 365 days with advertised APY rates. Plan terms, minimums, maximums and rates are displayed before you invest and may be updated from time to time.",
     ],
   },
   {

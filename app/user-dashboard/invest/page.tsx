@@ -6,6 +6,7 @@ import {
   TrendingUp,
   ShieldCheck,
   Bot,
+  Timer,
   Calculator,
   Star,
   ArrowRight,
@@ -72,6 +73,25 @@ interface Plan {
 
 // ─── Plan Data (4 XRP Yield Plans from reference) ─────────────────────────────
 const plans: Plan[] = [
+  {
+    id: 5,
+    name: "14-Day Plan",
+    min: 100,
+    max: 1_000_000,
+    roi: 2.5,
+    duration: 14,
+    icon: <Timer className="w-5 h-5" />,
+    color: "from-rose-500/20 to-rose-500/5",
+    accent: "text-rose-500",
+    border: "border-rose-500/30",
+    badge: null,
+    perks: [
+      "Term: 14 Days",
+      "Rewards: 2.5% APY",
+      "Early Withdrawal: No",
+      "Fixed-term XRP custody",
+    ],
+  },
   {
     id: 1,
     name: "30-Day Plan",
@@ -150,8 +170,9 @@ const plans: Plan[] = [
   },
 ];
 
-// APY scales by fixed-term duration: 30d→5%, 90d→8%, 180d→12%, 365d→20%
+// APY scales by fixed-term duration: 14d→2.5%, 30d→5%, 90d→8%, 180d→12%, 365d→20%
 const APY_BY_DURATION: Record<number, number> = {
+  14: 0.025,
   30: 0.05,
   90: 0.08,
   180: 0.12,
@@ -175,6 +196,7 @@ function InvestmentCalculator({
   const [days, setDays] = useState(365);
 
   const apyRate = apyRateFor(days);
+  const apyPct = +(apyRate * 100).toFixed(2);
   const totalProfit = amount * apyRate * (days / 365);
   const dailyEarnings = totalProfit / days;
   const totalReturn = amount + totalProfit;
@@ -188,7 +210,7 @@ function InvestmentCalculator({
         <div>
           <h2 className={CARD_TITLE}>XRP Yield Calculator</h2>
           <p className="text-xs text-muted-foreground">
-            Estimate your potential rewards · fixed-term APY (5%–20%) · minimum 100 XRP to 100,000,000 XRP
+            Estimate your potential rewards · fixed-term APY (2.5%–20%) · minimum 100 XRP to 100,000,000 XRP
           </p>
         </div>
       </div>
@@ -236,6 +258,7 @@ function InvestmentCalculator({
               onChange={(e) => setDays(Number(e.target.value))}
               className="h-10 w-full cursor-pointer rounded-xl border border-border bg-muted/40 px-3 text-sm font-semibold text-foreground outline-none dark:border-white/10 dark:bg-[#0b0d0c]"
             >
+              <option value={14}>14 Days (2.5% APY)</option>
               <option value={30}>30 Days (5% APY)</option>
               <option value={90}>90 Days (8% APY)</option>
               <option value={180}>180 Days (12% APY)</option>
@@ -246,7 +269,7 @@ function InvestmentCalculator({
           {/* Rate breakdown box */}
           <div className={`${TILE} divide-y p-1 ${DIVIDER}`}>
             {[
-              { k: "Annual Yield Rate (APY)", v: `${Math.round(apyRate * 100)}% APY`, accent: true },
+              { k: "Annual Yield Rate (APY)", v: `${apyPct}% APY`, accent: true },
               { k: "Avg. daily accrual", v: `+${dailyEarnings.toFixed(2)} XRP` },
               { k: "Early withdrawal", v: "No (Fixed-term)" },
             ].map((row) => (
@@ -273,7 +296,7 @@ function InvestmentCalculator({
                 +{totalProfit.toFixed(2)} XRP
               </p>
               <p className="mt-0.5 text-[11px] text-emerald-100/50">
-                {amount.toLocaleString()} XRP × {Math.round(apyRate * 100)}% APY ({days}/365 days)
+                {amount.toLocaleString()} XRP × {apyPct}% APY ({days}/365 days)
               </p>
             </div>
 
@@ -293,7 +316,7 @@ function InvestmentCalculator({
             <button
               type="button"
               onClick={() => {
-                const matched = plans.find((p) => p.duration === days) ?? plans[3];
+                const matched = plans.find((p) => p.duration === days) ?? plans[plans.length - 1];
                 setSelectedPlan(matched);
                 setIsModalOpen(true);
               }}

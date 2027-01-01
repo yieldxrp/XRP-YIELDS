@@ -32,7 +32,9 @@ const PRODUCT = {
 
 const MIN = 100;
 const MAX = 1_000_000;
-const TIMEFRAMES = [30, 90, 180, 365];
+const TIMEFRAMES = [14, 30, 90, 180, 365];
+// APY per plan term — matches the yield plans (14d→2.5% ... 365d→20%)
+const APY_BY_DAYS: Record<number, number> = { 14: 2.5, 30: 5, 90: 8, 180: 12, 365: 20 };
 
 const usd = (n: number) => `$${Math.round(n).toLocaleString("en-US")}`;
 
@@ -51,8 +53,9 @@ export default function XrpYieldBoard(_props: { limit?: number }) {
   const [days, setDays] = useState(365);
 
   const value = Math.min(Math.max(Number(amount) || 0, 0), MAX);
+  const termApy = APY_BY_DAYS[days] ?? PRODUCT.apy;
   // APY is already compounded, so shorter terms use the matching fraction of a year.
-  const rewards = value >= MIN ? value * (Math.pow(1 + PRODUCT.apy / 100, days / 365) - 1) : 0;
+  const rewards = value >= MIN ? value * (Math.pow(1 + termApy / 100, days / 365) - 1) : 0;
   const fill = ((Math.max(value, MIN) - MIN) / (MAX - MIN)) * 100;
 
   const points = [
@@ -167,7 +170,7 @@ export default function XrpYieldBoard(_props: { limit?: number }) {
             ≈ {usd(rewards)}
           </p>
           <p className="mx-auto mt-3 max-w-[340px] text-[14px] text-neutral-600 dark:text-[#9ca3af]">
-            Based on an estimated APY of up to {PRODUCT.apy}% over {days} days
+            Based on an estimated APY of {termApy}% over {days} days
           </p>
           <p className="mt-4 text-[14px] text-neutral-700 dark:text-[#d1d5db]">
             Holding idle: <strong>$0</strong>

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { IBM_Plex_Mono, Instrument_Serif, Inter } from "next/font/google";
-import { Zap, TrendingUp, ShieldCheck, Bot, Star, Check, ArrowRight } from "lucide-react";
+import { Zap, TrendingUp, ShieldCheck, Bot, Timer, Star, Check, ArrowRight } from "lucide-react";
 
 const inter = Inter({ subsets: ["latin"], weight: ["400", "500", "600", "700"] });
 const plexMono = IBM_Plex_Mono({
@@ -17,6 +17,22 @@ const instrumentSerif = Instrument_Serif({
 });
 
 const plans = [
+  {
+    id: 5,
+    name: "14-Day Plan",
+    min: 100,
+    max: 1_000_000,
+    roi: 2.5,
+    duration: 14,
+    icon: Timer,
+    badge: null,
+    perks: [
+      "Term: 14 Days",
+      "Rewards: 2.5% APY",
+      "Early Withdrawal: No",
+      "Fixed-term XRP custody",
+    ],
+  },
   {
     id: 1,
     name: "30-Day Plan",
@@ -111,7 +127,7 @@ export default function YieldPlansPage() {
         </header>
 
         {/* ============ Plans Grid ============ */}
-        <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {plans.map((plan) => {
             const Icon = plan.icon;
             const estProfit =

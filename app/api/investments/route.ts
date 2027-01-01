@@ -7,10 +7,25 @@ import { User } from '@/lib/models/User';
 import { sendInvestmentConfirmationEmail } from '@/lib/email';
 import { notifyUser } from '@/lib/notifications';
 
-// Investment plans — 4 fixed-term XRP plans.
+// Investment plans — 5 fixed-term XRP plans.
 // Keep min/max/roiPerDay in sync with app/user-dashboard/invest/page.tsx.
 // roiPerDay holds the plan APY (%) and roiType 'apy' makes payouts pro-rata daily.
 const investmentPlans = [
+  {
+    id: 5,
+    name: "14-Day Plan",
+    min: 100,
+    max: 1_000_000,
+    roiPerDay: 2.5,
+    roiType: 'apy' as const,
+    duration: 14,
+    icon: "Timer",
+    color: "from-rose-500/20 to-rose-500/5",
+    accent: "text-rose-500",
+    border: "border-rose-500/30",
+    badge: null,
+    perks: ["Term: 14 Days", "Rewards: 2.5% APY", "Fixed-term XRP custody"],
+  },
   {
     id: 1,
     name: "30-Day Plan",
